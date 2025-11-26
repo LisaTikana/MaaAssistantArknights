@@ -102,6 +102,7 @@ public class ExternalNotificationSettingsUserControlModel : PropertyChangedBase
             "SMTP",
             "Bark",
             "Qmsg",
+            "DingTalk",
             "Custom Webhook"
         ];
 
@@ -196,6 +197,14 @@ public class ExternalNotificationSettingsUserControlModel : PropertyChangedBase
         set => SetAndNotify(ref _qmsgEnabled, value);
     }
 
+    private bool _dingTalkEnabled = false;
+
+    public bool DingTalkEnabled
+    {
+        get => _dingTalkEnabled;
+        set => SetAndNotify(ref _dingTalkEnabled, value);
+    }
+
     private bool _customWebhookEnabled = false;
 
     public bool CustomWebhookEnabled
@@ -213,6 +222,7 @@ public class ExternalNotificationSettingsUserControlModel : PropertyChangedBase
         SmtpEnabled = _enabledExternalNotificationProviders.Contains("SMTP");
         BarkEnabled = _enabledExternalNotificationProviders.Contains("Bark");
         QmsgEnabled = _enabledExternalNotificationProviders.Contains("Qmsg");
+        DingTalkEnabled = _enabledExternalNotificationProviders.Contains("DingTalk");
         CustomWebhookEnabled = _enabledExternalNotificationProviders.Contains("Custom Webhook");
     }
 
@@ -488,6 +498,34 @@ public class ExternalNotificationSettingsUserControlModel : PropertyChangedBase
             SetAndNotify(ref _qmsgBot, value);
             value = SimpleEncryptionHelper.Encrypt(value);
             ConfigurationHelper.SetValue(ConfigurationKeys.ExternalNotificationQmsgBot, value);
+        }
+    }
+
+    private string _dingTalkWebhook = SimpleEncryptionHelper.Decrypt(
+        ConfigurationHelper.GetValue(ConfigurationKeys.ExternalNotificationDingTalkWebhook, string.Empty));
+
+    public string DingTalkWebhook
+    {
+        get => _dingTalkWebhook;
+        set
+        {
+            SetAndNotify(ref _dingTalkWebhook, value);
+            value = SimpleEncryptionHelper.Encrypt(value);
+            ConfigurationHelper.SetValue(ConfigurationKeys.ExternalNotificationDingTalkWebhook, value);
+        }
+    }
+
+    private string _dingTalkSecret = SimpleEncryptionHelper.Decrypt(
+        ConfigurationHelper.GetValue(ConfigurationKeys.ExternalNotificationDingTalkSecret, string.Empty));
+
+    public string DingTalkSecret
+    {
+        get => _dingTalkSecret;
+        set
+        {
+            SetAndNotify(ref _dingTalkSecret, value);
+            value = SimpleEncryptionHelper.Encrypt(value);
+            ConfigurationHelper.SetValue(ConfigurationKeys.ExternalNotificationDingTalkSecret, value);
         }
     }
 

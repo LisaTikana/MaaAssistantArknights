@@ -69,6 +69,8 @@
     <system:String x:Key="ExternalNotificationQmsgKey">Key</system:String>
     <system:String x:Key="ExternalNotificationQmsgUser">用户 QQ</system:String>
     <system:String x:Key="ExternalNotificationQmsgBot">机器人 QQ</system:String>
+    <system:String x:Key="ExternalNotificationDingTalkWebhook">钉钉 Webhook</system:String>
+    <system:String x:Key="ExternalNotificationDingTalkSecret">钉钉加签密钥</system:String>
     <system:String x:Key="ExternalNotificationCustomWebhook">自定义 Webhook</system:String>
     <system:String x:Key="ExternalNotificationCustomWebhookUrl">Webhook URL</system:String>
     <system:String x:Key="ExternalNotificationCustomWebhookBody">消息体模板</system:String>

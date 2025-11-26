@@ -29,6 +29,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!--<controls:TextBlock
@@ -438,6 +439,29 @@
 
         <StackPanel
             Grid.Row="9"
+            Orientation="Vertical"
+            Visibility="{c:Binding DingTalkEnabled}">
+            <hc:Divider Content="DingTalk" />
+            <hc:TextBox
+                x:Name="DingTalkWebhook"
+                Width="400"
+                Height="30"
+                Margin="10"
+                hc:InfoElement.Title="{DynamicResource ExternalNotificationDingTalkWebhook}"
+                Text="{c:Binding DingTalkWebhook}" />
+            <hc:PasswordBox
+                x:Name="DingTalkSecret"
+                Width="400"
+                Height="30"
+                Margin="10"
+                hc:InfoElement.Title="{DynamicResource ExternalNotificationDingTalkSecret}"
+                IsSafeEnabled="False"
+                ShowEyeButton="True"
+                UnsafePassword="{c:Binding DingTalkSecret}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="10"
             Orientation="Vertical"
             Visibility="{c:Binding CustomWebhookEnabled}">
             <hc:Divider Content="{DynamicResource ExternalNotificationCustomWebhook}" />
